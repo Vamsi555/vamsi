@@ -1,0 +1,17 @@
+# Multiplier using closure and dynamic typing
+# Function that creates a multiplier function
+def make_multiplier(factor):
+    def multiplier(x):
+        return x * factor
+    return multiplier
+
+# Creating two multiplier functions using closure
+double = make_multiplier(2)   # Multiplies input by 2
+triple = make_multiplier(3)   # Multiplies input by 3
+
+# Normal integer multiplication
+print("Double 5:", double(5))   
+print("Triple 5:", triple(5))  
+
+# Dynamic typing: multiplying a string repeats it
+print("Double string:", double("School "))

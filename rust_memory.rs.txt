@@ -1,0 +1,22 @@
+// Rust: Ownership and borrowing prevent leaks and dangling pointers
+
+fn sum_slice(data: &[i32]) -> i32 {        // immutable borrow
+    data.iter().sum()
+}
+
+fn scale_in_place(data: &mut Vec<i32>, k: i32) {  // mutable borrow
+    for x in data.iter_mut() {
+        *x *= k;
+    }
+}
+
+fn main() {
+    let mut v = vec![1, 2, 3, 4, 5];      // heap allocation
+
+    println!("sum before scale = {}", sum_slice(&v));
+    scale_in_place(&mut v, 10);
+    println!("after scale = {:?}", v);
+
+    let v2 = v;                           // ownership moved
+    println!("moved vec = {:?}", v2);
+}
